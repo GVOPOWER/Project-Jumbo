@@ -176,4 +176,36 @@ class CustomerController extends Controller
 
         return redirect()->route('home')->with('success', 'Bedankt voor je bestelling! Je ontvangt een bevestiging per e-mail.');
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->get('q', '');
+        
+        if (strlen($query) < 2) {
+            return response()->json(['products' => []]);
+        }
+
+        $products = Product::where('available', true)
+            ->where(function($q) use ($query) {
+                $q->where('name', 'like', '%' . $query . '%')
+                  ->orWhere('description', 'like', '%' . $query . '%');
+            })
+            ->with('category')
+            ->limit(10)
+            ->get()
+            ->map(function($product) {
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'price' => number_format($product->price, 2, ',', '.'),
+                    'image' => $product->image_url,
+                    'category' => $product->category->name ?? 'Overig',
+                    'url' => route('products.index', ['category' => $product->category_id]),
+                ];
+            });
+
+        return response()->json(['products' => $products]);
+    }
 }
+
+

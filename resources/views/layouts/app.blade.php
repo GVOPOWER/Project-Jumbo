@@ -72,14 +72,22 @@
                 
                 <!-- Search Bar -->
                 <div class="flex-1 max-w-xl mx-8">
-                    <div class="relative">
-                        <input type="text" placeholder="Welke boodschappen zoek je?" 
-                               class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:border-jumbo-yellow">
+                    <div class="relative" id="search-container">
+                        <input type="text" 
+                               id="search-input"
+                               placeholder="Welke boodschappen zoek je?" 
+                               class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:border-jumbo-yellow"
+                               autocomplete="off">
                         <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
                         </button>
+                        
+                        <!-- Search Results Dropdown -->
+                        <div id="search-results" class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-300 rounded-lg shadow-lg hidden z-50 max-h-96 overflow-y-auto">
+                            <!-- Results will be inserted here -->
+                        </div>
                     </div>
                 </div>
                 
@@ -232,6 +240,75 @@
             </div>
         </div>
     </footer>
-</body>
-</html>
 
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        const searchContainer = document.getElementById('search-container');
+        let searchTimeout;
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.trim();
+                
+                // Clear previous timeout
+                clearTimeout(searchTimeout);
+                
+                // Hide results if query is empty
+                if (query.length < 2) {
+                    searchResults.classList.add('hidden');
+                    return;
+                }
+                
+                // Debounce search requests
+                searchTimeout = setTimeout(async function() {
+                    try {
+                        const response = await fetch('{{ route("products.search") }}?q=' + encodeURIComponent(query));
+                        const data = await response.json();
+                        
+                        if (data.products && data.products.length > 0) {
+                            let html = '';
+                            data.products.forEach(product => {
+                                html += `
+                                    <a href="${product.url}?search=${encodeURIComponent(query)}" class="block px-4 py-3 hover:bg-gray-100 border-b border-gray-100 last:border-b-0 transition">
+                                        <div class="flex items-center gap-3">
+                                            ${product.image ? `<img src="${product.image}" alt="${product.name}" class="w-10 h-10 object-cover rounded">` : '<div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">📦</div>'}
+                                            <div class="flex-1">
+                                                <div class="font-semibold text-gray-900">${product.name}</div>
+                                                <div class="text-sm text-gray-600">${product.category} • €${product.price}</div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                `;
+                            });
+                            
+                            searchResults.innerHTML = html;
+                            searchResults.classList.remove('hidden');
+                        } else {
+                            searchResults.innerHTML = '<div class="px-4 py-3 text-gray-500 text-center">Geen producten gevonden</div>';
+                            searchResults.classList.remove('hidden');
+                        }
+                    } catch (error) {
+                        console.error('Search error:', error);
+                        searchResults.innerHTML = '<div class="px-4 py-3 text-red-500 text-center">Zoeken niet beschikbaar</div>';
+                        searchResults.classList.remove('hidden');
+                    }
+                }, 300);
+            });
+            
+            // Hide results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchContainer.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+            
+            // Show results when focusing input (if there's text)
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim().length >= 2 && !searchResults.classList.contains('hidden')) {
+                    searchResults.classList.remove('hidden');
+                }
+            });
+        }
+    </script>

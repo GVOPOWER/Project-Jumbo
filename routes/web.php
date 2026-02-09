@@ -13,6 +13,7 @@ use App\Http\Controllers\DiscountController;
 // Public routes - Customer facing
 Route::get('/', [CustomerController::class, 'index'])->name('home');
 Route::get('/products', [CustomerController::class, 'index'])->name('products.index');
+Route::get('/search', [CustomerController::class, 'search'])->name('products.search');
 
 // Cart routes
 Route::post('/cart/add/{product}', [CustomerController::class, 'addToCart'])->name('cart.add');

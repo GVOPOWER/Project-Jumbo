@@ -85,6 +85,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Product::create([
+            'name' => 'Brood met zaden',
+            'description' => 'Lekker brood met zonnebloemzaden en sesamzaden',
+            'price' => 2.79,
+            'category_id' => $brood->id,
+            'available' => true,
+        ]);
+
+        Product::create([
             'name' => 'Croissant',
             'description' => 'Krokante Franse croissant met boter',
             'price' => 1.29,
