@@ -1,80 +1,237 @@
-<!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<!DOCTYPE html>
+<html lang="nl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>{{ config('app.name', 'Laravel') }}</title>
-
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
-
-    <!-- Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Jumbo Bakkerij')</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jumbo-yellow': '#FFC917',
+                        'jumbo-dark': '#1a1a1a',
+                        'jumbo-gray': '#f5f5f5',
+                    },
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .jumbo-logo {
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            color: #1a1a1a;
+            font-size: 2rem;
+            letter-spacing: -1px;
+        }
+        .jumbo-dots {
+            color: #e30613;
+        }
+    </style>
 </head>
-<body>
-    <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                    {{ config('app.name', 'Laravel') }}
+<body class="bg-white min-h-screen font-nunito">
+    <!-- Top Bar - USPs -->
+    <div class="bg-jumbo-gray border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-8 text-xs text-gray-600">
+                <div class="flex items-center space-x-6">
+                    <span class="flex items-center"><span class="text-green-600 mr-1">✓</span> Grootste keus, laagste prijs</span>
+                    <span class="flex items-center"><span class="text-green-600 mr-1">✓</span> Gratis bezorging bij bepaalde aanbiedingen</span>
+                    <span class="flex items-center"><span class="text-green-600 mr-1">✓</span> Vers is ook écht vers</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span>Winkels & openingstijden</span>
+                    <span class="flex items-center">🇳🇱 Nederland</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="{{ route('home') }}" class="flex items-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jumbo_Logo.svg/3840px-Jumbo_Logo.svg.png" 
+                         alt="Jumbo" class="h-10">
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
-
-                    </ul>
-
-                    <!-- Right Side Of Navbar -->
-                    <ul class="navbar-nav ms-auto">
-                        <!-- Authentication Links -->
-                        @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                                </li>
-                            @endif
-
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
+                
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-xl mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="Welke boodschappen zoek je?" 
+                               class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:border-jumbo-yellow">
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side -->
+                <div class="flex items-center space-x-4">
+                    @auth
+                        <div class="flex items-center space-x-3">
+                            @if(Auth::user()->isAdmin() || Auth::user()->isEmployee())
+                                <a href="{{ route('employee.dashboard') }}" class="flex items-center space-x-2 bg-jumbo-dark text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <span class="font-medium">Beheer</span>
                                 </a>
-
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
-                                    </a>
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-                    </ul>
+                            @endif
+                            <a href="{{ route('user.profile') }}" class="flex items-center space-x-2 text-gray-700 hover:text-jumbo-dark">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                <span class="font-medium">{{ Auth::user()->name }}</span>
+                            </a>
+                            <form action="{{ route('logout') }}" method="POST" class="inline">
+                                @csrf
+                                <button type="submit" class="text-gray-500 hover:text-gray-700 text-sm">
+                                    Uitloggen
+                                </button>
+                            </form>
+                        </div>
+                    @else
+                        <a href="{{ route('login') }}" class="flex items-center space-x-2 text-gray-700 hover:text-jumbo-dark">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                            <span class="font-medium">Inloggen</span>
+                        </a>
+                    @endauth
+                    
+                    <!-- Cart Button (Yellow Circle with Total) -->
+                    @php
+                        $cartItems = collect(session('cart', []));
+                        $cartCount = $cartItems->sum('quantity');
+                        $cartTotal = $cartItems->sum(fn($item) => $item['price'] * $item['quantity']);
+                    @endphp
+                    <a href="{{ route('cart.show') }}" class="flex items-center space-x-2 bg-jumbo-yellow px-4 py-2 rounded-full hover:bg-yellow-400 transition shadow-md">
+                        <svg class="w-6 h-6 text-jumbo-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        @if($cartCount > 0)
+                            <span class="font-bold text-jumbo-dark">€{{ number_format($cartTotal, 2, ',', '.') }}</span>
+                            <span class="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                                {{ $cartCount }}
+                            </span>
+                        @else
+                            <span class="font-bold text-jumbo-dark">€0,00</span>
+                        @endif
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav class="border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center space-x-8 h-12">
+                    <a href="{{ route('home') }}" class="text-gray-800 font-semibold hover:text-jumbo-dark transition">Producten</a>
+                    <a href="{{ route('aanbiedingen') }}" class="text-gray-600 hover:text-jumbo-dark transition">Aanbiedingen & acties</a>
+                    <a href="{{ route('recepten') }}" class="text-gray-600 hover:text-jumbo-dark transition">Recepten</a>
+                    <a href="{{ route('service') }}" class="text-gray-600 hover:text-jumbo-dark transition">Service</a>
+                    @auth
+                        <a href="{{ route('user.orders') }}" class="text-gray-600 hover:text-jumbo-dark transition">Mijn Bestellingen</a>
+                    @endauth
                 </div>
             </div>
         </nav>
+    </header>
 
-        <main class="py-4">
-            @yield('content')
-        </main>
-    </div>
+    <!-- Flash Messages -->
+    @if(session('success'))
+        <div class="max-w-7xl mx-auto px-4 mt-4">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                {{ session('success') }}
+            </div>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="max-w-7xl mx-auto px-4 mt-4">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                {{ session('error') }}
+            </div>
+        </div>
+    @endif
+
+    <!-- Main Content -->
+    <main>
+        @yield('content')
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-jumbo-dark text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Logo & Info -->
+                <div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Jumbo_Logo.svg/2560px-Jumbo_Logo.svg.png" alt="Jumbo" class="h-10 mb-4">
+                    <p class="text-gray-400 text-sm">Jumbo Bakkerij Demo - Vers gebakken brood en gebak, elke dag!</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Producten</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="{{ route('products.index') }}" class="hover:text-white transition">Alle producten</a></li>
+                        <li><a href="{{ route('products.index', ['category' => 1]) }}" class="hover:text-white transition">Brood</a></li>
+                        <li><a href="{{ route('products.index', ['category' => 2]) }}" class="hover:text-white transition">Gebak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Service</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="{{ route('cart.show') }}" class="hover:text-white transition">Winkelwagen</a></li>
+                        @auth
+                        <li><a href="{{ route('user.orders') }}" class="hover:text-white transition">Mijn bestellingen</a></li>
+                        <li><a href="{{ route('user.profile') }}" class="hover:text-white transition">Mijn profiel</a></li>
+                        @endauth
+                    </ul>
+                </div>
+
+                <!-- Volg ons -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Volg ons</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/jumbosupermarkten" target="_blank" class="text-gray-400 hover:text-white transition text-2xl">📘</a>
+                        <a href="https://www.instagram.com/jumbo/" target="_blank" class="text-gray-400 hover:text-white transition text-2xl">📷</a>
+                        <a href="https://www.youtube.com/user/JumboSupermarkten" target="_blank" class="text-gray-400 hover:text-white transition text-2xl">🎬</a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-700 mb-6">
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+                <p>© {{ date('Y') }} Jumbo Supermarkten - Demo Applicatie</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="{{ route('login') }}" class="hover:text-white transition">Voor medewerkers</a>
+                </div>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
+
