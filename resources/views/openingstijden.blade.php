@@ -1,7 +1,14 @@
+{{--
+    openingstijden.blade.php - Pagina met openingstijden
+
+    @author  Gio, Abdul
+    @date    2025-01-26
+--}}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Openingstijden - Jumbo Bakkerij</title>
+    {{-- Stijlen voor de openingstijdenpagina --}}
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -51,17 +58,19 @@
             color:white;
         }
 
+        {{-- Responsive stijlen --}}
         @media (max-width: 768px) {
-
-}
+        }
 
         @media (max-width: 480px) {
-
-}
+        }
     </style>
 </head>
 <body>
+    {{-- Paginatitel --}}
     <h1>Openingstijden</h1>
+
+    {{-- Tabel met openingstijden per dag --}}
     <div class="openingstijden">
         <table>
             <tr>

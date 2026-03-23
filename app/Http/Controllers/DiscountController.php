@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * DiscountController.php - Controller voor kortingsbeheer
+ *
+ * @author  Gio, Abdul
+ * @date    2025-01-26
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\Discount;
@@ -7,23 +14,45 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Controller klasse voor CRUD-operaties op kortingen (medewerker)
+ */
 class DiscountController extends Controller
 {
+    /**
+     * Toon een overzicht van alle kortingen met gekoppeld product
+     *
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         $discounts = Discount::with('product')->orderBy('created_at', 'desc')->get();
+
         return view('employee.discounts.index', compact('discounts'));
     }
 
+    /**
+     * Toon het formulier om een nieuwe korting aan te maken
+     *
+     * @return \Illuminate\View\View
+     */
     public function create()
     {
         $products = Product::orderBy('name')->get();
         $discountTypes = Discount::discountTypes();
+
         return view('employee.discounts.create', compact('products', 'discountTypes'));
     }
 
+    /**
+     * Sla een nieuwe korting op in de database
+     *
+     * @param Request $request Het HTTP-verzoek met kortingsgegevens
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
+        // Valideer invoer
         $request->validate([
             'product_id' => 'nullable|exists:products,id',
             'name' => 'nullable|string|max:255',
@@ -37,24 +66,30 @@ class DiscountController extends Controller
         ]);
 
         $product = $request->product_id ? Product::find($request->product_id) : null;
-        
         $originalPrice = $request->original_price ?? ($product?->price ?? 0);
-        
+
+        // Bereken de kortingsprijs
         $discountPrice = $this->calculateDiscountPrice(
             $originalPrice,
             $request->discount_type,
             $request->discount_value
         );
 
+        // Verwerk afbeelding upload of URL
         $imagePath = null;
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('image'))
+        {
             $imagePath = $request->file('image')->store('discounts', 'public');
-        } elseif ($request->filled('image_url')) {
+        }
+        elseif ($request->filled('image_url'))
+        {
             $imagePath = $request->image_url;
         }
 
+        // Genereer kortingslabel
         $label = $this->getDiscountLabel($request->discount_type, $request->discount_value);
 
+        // Maak korting aan in database
         Discount::create([
             'product_id' => $request->product_id,
             'name' => $request->name ?? $product?->name,
@@ -73,15 +108,30 @@ class DiscountController extends Controller
         return redirect()->route('employee.discounts.index')->with('success', 'Korting toegevoegd');
     }
 
+    /**
+     * Toon het bewerkformulier voor een bestaande korting
+     *
+     * @param Discount $discount De te bewerken korting
+     * @return \Illuminate\View\View
+     */
     public function edit(Discount $discount)
     {
         $products = Product::orderBy('name')->get();
         $discountTypes = Discount::discountTypes();
+
         return view('employee.discounts.edit', compact('discount', 'products', 'discountTypes'));
     }
 
+    /**
+     * Werk een bestaande korting bij in de database
+     *
+     * @param Request $request Het HTTP-verzoek met nieuwe kortingsgegevens
+     * @param Discount $discount De te bewerken korting
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, Discount $discount)
     {
+        // Valideer invoer
         $request->validate([
             'product_id' => 'nullable|exists:products,id',
             'name' => 'nullable|string|max:255',
@@ -95,9 +145,9 @@ class DiscountController extends Controller
         ]);
 
         $product = $request->product_id ? Product::find($request->product_id) : null;
-        
         $originalPrice = $request->original_price ?? ($product?->price ?? $discount->original_price);
-        
+
+        // Bereken de nieuwe kortingsprijs
         $discountPrice = $this->calculateDiscountPrice(
             $originalPrice,
             $request->discount_type,
@@ -106,20 +156,30 @@ class DiscountController extends Controller
 
         $imagePath = $discount->image;
 
-        if ($request->hasFile('image')) {
-            if ($discount->image && !$discount->isExternalImage()) {
+        // Verwerk nieuwe afbeelding upload
+        if ($request->hasFile('image'))
+        {
+            // Verwijder oude lokale afbeelding
+            if ($discount->image && !$discount->isExternalImage())
+            {
                 Storage::disk('public')->delete($discount->image);
             }
             $imagePath = $request->file('image')->store('discounts', 'public');
-        } elseif ($request->filled('image_url') && $request->image_url !== $discount->image) {
-            if ($discount->image && !$discount->isExternalImage()) {
+        }
+        elseif ($request->filled('image_url') && $request->image_url !== $discount->image)
+        {
+            // Verwijder oude lokale afbeelding bij nieuwe URL
+            if ($discount->image && !$discount->isExternalImage())
+            {
                 Storage::disk('public')->delete($discount->image);
             }
             $imagePath = $request->image_url;
         }
 
+        // Genereer nieuw kortingslabel
         $label = $this->getDiscountLabel($request->discount_type, $request->discount_value);
 
+        // Werk korting bij
         $discount->update([
             'product_id' => $request->product_id,
             'name' => $request->name ?? $product?->name ?? $discount->name,
@@ -138,27 +198,54 @@ class DiscountController extends Controller
         return redirect()->route('employee.discounts.index')->with('success', 'Korting bijgewerkt');
     }
 
+    /**
+     * Verwijder een korting en de bijbehorende lokale afbeelding
+     *
+     * @param Discount $discount De te verwijderen korting
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy(Discount $discount)
     {
-        if ($discount->image && !$discount->isExternalImage()) {
+        // Verwijder lokale afbeelding als die bestaat
+        if ($discount->image && !$discount->isExternalImage())
+        {
             Storage::disk('public')->delete($discount->image);
         }
+
         $discount->delete();
+
         return redirect()->route('employee.discounts.index')->with('success', 'Korting verwijderd');
     }
 
+    /**
+     * Bereken de kortingsprijs op basis van type en waarde
+     *
+     * @param float $originalPrice De originele prijs
+     * @param string $type Het type korting
+     * @param float|null $value De kortingswaarde
+     * @return float De berekende kortingsprijs
+     */
     private function calculateDiscountPrice(float $originalPrice, string $type, ?float $value): float
     {
-        return match($type) {
+        return match($type)
+        {
             'percentage' => $originalPrice * (1 - (($value ?? 0) / 100)),
             'fixed' => max(0, $originalPrice - ($value ?? 0)),
             default => $originalPrice,
         };
     }
 
+    /**
+     * Genereer een leesbaar label voor het type korting
+     *
+     * @param string $type Het type korting
+     * @param float|null $value De kortingswaarde
+     * @return string Het kortingslabel
+     */
     private function getDiscountLabel(string $type, ?float $value): string
     {
-        return match($type) {
+        return match($type)
+        {
             'percentage' => "-{$value}%",
             'fixed' => "-EUR " . number_format($value ?? 0, 2, ',', '.'),
             '1+1' => '1+1 GRATIS',

@@ -1,7 +1,14 @@
+{{--
+    winkelmandje.blade.php - Winkelmandje overzichtspagina
+
+    @author  Gio, Abdul
+    @date    2025-01-26
+--}}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Winkelmandje</title>
+    {{-- Stijlen voor de winkelmandjepagina --}}
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -60,21 +67,25 @@
         .verwijder-knop:hover {
             background: darkred;
         }
+        {{-- Responsive stijlen --}}
         @media (max-width: 768px) {
-}
-        @media (max-width: 480px) {
-            
+        }
 
-}
+        @media (max-width: 480px) {
+        }
     </style>
 </head>
 <body>
+    {{-- Paginatitel --}}
     <h1>🛒 Je Winkelmandje</h1>
 
+    {{-- Lijst met producten in het winkelmandje --}}
     <ul>
         @foreach($producten as $product)
             <li>
+                {{-- Productnaam en aantal --}}
                 {{ $product->naam }} (x{{ $winkelmandje[$product->id] }})
+                {{-- Formulier om product te verwijderen --}}
                 <form method="POST" action="{{ route('winkelmandje.verwijder') }}">
                     @csrf
                     <input type="hidden" name="broodje_id" value="{{ $product->id }}">

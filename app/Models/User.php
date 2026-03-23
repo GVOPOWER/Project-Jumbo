@@ -1,17 +1,37 @@
 <?php
 
+/**
+ * User.php - Model voor gebruikers van de webshop
+ *
+ * @author  Gio, Abdul
+ * @date    2025-01-26
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * Eloquent model voor de users tabel met authenticatie
+ *
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property string $password
+ * @property string|null $role
+ * @property string|null $phone
+ * @property string|null $address
+ * @property string|null $city
+ * @property string|null $postal_code
+ */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * De velden die massaal toegewezen mogen worden
      *
      * @var list<string>
      */
@@ -27,7 +47,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * De velden die verborgen moeten worden bij serialisatie
      *
      * @var list<string>
      */
@@ -37,7 +57,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * De type-casts voor attributen
      *
      * @return array<string, string>
      */
@@ -50,7 +70,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is an admin
+     * Controleer of de gebruiker een administrator is
+     *
+     * @return bool
      */
     public function isAdmin(): bool
     {
@@ -58,7 +80,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is an employee
+     * Controleer of de gebruiker een medewerker of administrator is
+     *
+     * @return bool
      */
     public function isEmployee(): bool
     {
@@ -66,7 +90,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is a customer
+     * Controleer of de gebruiker een klant is
+     *
+     * @return bool
      */
     public function isCustomer(): bool
     {
@@ -74,7 +100,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Get user's orders
+     * Haal alle bestellingen op van deze gebruiker
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function orders()
     {

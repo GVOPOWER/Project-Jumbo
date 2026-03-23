@@ -1,13 +1,23 @@
 <?php
 
+/**
+ * HomeController.php - Controller voor het dashboard van ingelogde gebruikers
+ *
+ * @author  Gio, Abdul
+ * @date    2025-01-26
+ */
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+/**
+ * Controller klasse voor het tonen van het gebruikersdashboard
+ */
 class HomeController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * Maak een nieuwe controller instantie aan met auth middleware
      *
      * @return void
      */
@@ -17,7 +27,7 @@ class HomeController extends Controller
     }
 
     /**
-     * Show the application dashboard.
+     * Toon het dashboard voor ingelogde gebruikers
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */

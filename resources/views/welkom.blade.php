@@ -1,10 +1,15 @@
+{{--
+    welkom.blade.php - Welkomstpagina met productoverzicht
+
+    @author  Gio, Abdul
+    @date    2025-01-26
+--}}
 <!DOCTYPE html>
 <html>
 <head>
-
-
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <title>Jumbo Bakkerij</title>
+    {{-- Stijlen voor de welkomstpagina --}}
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -23,7 +28,6 @@
             justify-content: center;
             gap: 20px;
             margin-top: 200px;
-  
         }
 
         .product {
@@ -83,30 +87,31 @@
             margin-top: -30px; 
             text-decoration: none;
             text-align: right;
-            
         }
 
         .mandje-link:hover {
             background-color: #B2A40B;
         }
+        {{-- Responsive stijlen --}}
         @media (max-width: 768px) {
-
-}
+        }
 
         @media (max-width: 480px) {
-
-}
+        }
     </style>
 </head>
 <body>
-   
+    {{-- Paginatitel --}}
     <h1>Welkom bij Jumbo Bakkerij</h1>
-     <div class="menu">
+
+    {{-- Navigatiemenu --}}
+    <div class="menu">
         <a href="{{ route('winkelmandje.index') }}" class="mandje-link">Bekijk Winkelmandje</a>
-         <a href="{{ route('broodjes.index') }}" class="mandje-link">Home</a>
-         <a href="{{ route('openingstijden') }}" class="mandje-link">Openingstijden</a>
+        <a href="{{ route('broodjes.index') }}" class="mandje-link">Home</a>
+        <a href="{{ route('openingstijden') }}" class="mandje-link">Openingstijden</a>
     </div>
 
+    {{-- Zoekformulier voor broodjes --}}
     <form method="GET" action="{{ route('broodjes.index') }}" style="text-align: center; margin-bottom: 20px;">
         <input type="text" name="zoekterm" placeholder="Zoek een broodje..." 
                style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ddd;">
@@ -115,25 +120,22 @@
         </button>
     </form>
 
+    {{-- Productoverzicht --}}
     <div class="container">
-    
         @foreach($producten as $product)
-        
             <div class="product">
+                {{-- Productafbeelding --}}
                 <img src="{{ asset('images/' . $product->afbeelding) }}" alt="{{ $product->naam }}">
+                {{-- Productnaam --}}
                 <p>{{ $product->naam }}</p>
+                {{-- Formulier om product aan winkelmandje toe te voegen --}}
                 <form method="POST" action="{{ route('winkelmandje.toevoegen') }}">
                     @csrf
                     <input type="hidden" name="broodje_id" value="{{ $product->id }}">
                     <button type="submit" class="winkelmandje">In winkelmandje</button>
-                    
                 </form>
-                
             </div>
-            
         @endforeach
     </div>
-
-    
 </body>
 </html>

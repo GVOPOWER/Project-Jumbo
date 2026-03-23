@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * ResetPasswordController.php - Controller voor wachtwoord reset
+ *
+ * @author  Gio, Abdul
+ * @date    2025-01-26
+ */
+
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
