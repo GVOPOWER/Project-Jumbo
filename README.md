@@ -1,12 +1,14 @@
 # Project Jumbo – productbeheer
 
-Een medewerker beheert de producten van de bakkerij. De klant ziet in de winkel alleen artikelen die beschikbaar zijn. Deze lokale VOEP-werkversie is gebaseerd op [GVOPOWER/Project-Jumbo op 67b4fea8](https://github.com/GVOPOWER/Project-Jumbo/tree/67b4fea808508484819ce8f59ee1ed94d54706e1).
+Een medewerker beheert de producten van de bakkerij. De klant ziet in de winkel alleen artikelen die beschikbaar zijn. Deze VOEP-werkversie is gebaseerd op [GVOPOWER/Project-Jumbo op 67b4fea8](https://github.com/GVOPOWER/Project-Jumbo/tree/67b4fea808508484819ce8f59ee1ed94d54706e1).
 
 ## De tests uitvoeren
 
-Gebruik een uitgepakte, aparte projectmap met PHP, Composer 2 en de extensies voor onder meer SQLite (PDO), mbstring, XML, DOM en fileinfo. De gecontroleerde omgeving gebruikte PHP 8.5.4, Laravel 12.15.0 en PHPUnit 11.5.20. Voer in de map met `composer.json` de volgende opdrachten uit.
+Gebruik een aparte projectmap met PHP, Composer 2 en de extensies voor onder meer SQLite (PDO), mbstring, XML, DOM en fileinfo. De gecontroleerde omgeving gebruikte PHP 8.5.4, Laravel 12.15.0 en PHPUnit 11.5.20. Haal de werkversie op in een nieuwe map. Als je het bronarchief al hebt uitgepakt, begin dan in de map met `composer.json` bij de derde regel.
 
 ```sh
+git clone --branch voep/werkversie https://github.com/GVOPOWER/Project-Jumbo.git Jumbo-voep
+cd Jumbo-voep
 composer install --no-scripts --no-plugins
 php vendor/bin/phpunit --testdox
 ```
@@ -27,17 +29,35 @@ Er is geen bestaande database, server, eigen account of .env-bestand nodig. De t
 - H01–H03 controleren de categorietellers, een gefilterde lijst en het behoud van de keuze na een foutieve prijs. Het totaal naast Alle bakkerijproducten telt de zichtbare artikelen van alle categorieën.
 - De werkversie gebruikt een aangepast `composer.lock`. De oorspronkelijke versie van Pint paste niet bij `composer.json`. Voor PHP 8.5 zijn ook Nette Schema en Utils bijgewerkt. Composer verwijderde het niet meer vereiste laravel/ui uit de lockfile.
 
-## Git en herkomst
+## Versiebeheer en herkomst
 
-De lokale oefenbranches zijn samengevoegd op `voep/werkversie`. De nieuwe commits zijn door Codex gemaakt op 17 december 2026. De eigen bijdrage, beoordeling door een groepsgenoot, het publiceren en de uiteindelijke GitHub-merge staan nog open. Bekijk de wijzigingen en voer de tests zelf uit voordat je ze gebruikt.
+Op 17 december 2026 zijn de wijzigingen met Codex voorbereid en via het gekoppelde GitHub-account gepubliceerd. Iedere overgezette commit noemt de bijbehorende lokale broncommit. De zes branches zijn samengevoegd op [voep/werkversie](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/werkversie). Dezelfde bronbestanden zijn in de geteste lokale versie en in [a1725263](https://github.com/GVOPOWER/Project-Jumbo/commit/a1725263353ee7b35267794de7036528520afcb9) terug te vinden. De wijzigingen zijn nog niet door de groep beoordeeld of naar `main` overgenomen.
+
+| Branch | Wijziging | Merge op de werkversie |
+| --- | --- | --- |
+| [voep/02-installatie](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/02-installatie) | Installeerbare pakketversies | [092aa51d](https://github.com/GVOPOWER/Project-Jumbo/commit/092aa51d24d190f76040ef57ccad42b88813c934) |
+| [voep/07-productbeheer](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/07-productbeheer) | Zestien controlescenario’s voor productbeheer | [3ec747b6](https://github.com/GVOPOWER/Project-Jumbo/commit/3ec747b64ae29e0fca34dd247ce15e1317de331a) |
+| [voep/08-beschikbaarheid](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/08-beschikbaarheid) | Status bewaren, valideren en tonen | [095b5f68](https://github.com/GVOPOWER/Project-Jumbo/commit/095b5f68653bca4165b342cfd0c30f0993aa1e6a) |
+| [voep/02-testomgeving](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/02-testomgeving) | Tijdelijke tabellen voor de startpaginatest | [60fd7707](https://github.com/GVOPOWER/Project-Jumbo/commit/60fd7707fba3edc86b596d3b237d07aaa687a5f0) |
+| [voep/07-hertest](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/07-hertest) | Categorie en zichtbare resultaten gelijk tellen | [b74c5d25](https://github.com/GVOPOWER/Project-Jumbo/commit/b74c5d25234145d664b661d58906b7772d0e8858) |
+| [voep/02-readme](https://github.com/GVOPOWER/Project-Jumbo/tree/voep/02-readme) | Installatie en testuitleg | [a1725263](https://github.com/GVOPOWER/Project-Jumbo/commit/a1725263353ee7b35267794de7036528520afcb9) |
+
+## Een test zien falen en slagen
+
+De eerste proef op [69691868](https://github.com/GVOPOWER/Project-Jumbo/commit/696918689b8cce9ccad30d7e54db7cee50b9b390) verwacht een nul voor een verborgen artikel en vindt een één. Vijf van de zes tests falen. Na de reparatie op [496cae79](https://github.com/GVOPOWER/Project-Jumbo/commit/496cae794540d5eddee6c664acb878242f387212) en de opschoning op [2f3127af](https://github.com/GVOPOWER/Project-Jumbo/commit/2f3127afd526d295c4b0d7c9f8accff1e0968238) slagen alle zes met 35 controles.
+
+Gebruik voor onderstaande stappen een schone Git-kopie met de geïnstalleerde pakketten. Voer de regels één voor één uit. De eerste mislukte testrun hoort bij de demonstratie. De laatste regel brengt je terug naar de werkversie.
 
 ```sh
 git log --graph --oneline 67b4fea8..voep/werkversie
-git show dcf736c0
-git diff dcf736c0..3bdb32a0 -- app resources
+git switch --detach 69691868
+php vendor/bin/phpunit --testdox tests/Feature/Voep/BeschikbaarheidTest.php tests/Unit/ProductStatusTest.php
+git switch --detach 496cae79
+php vendor/bin/phpunit --testdox tests/Feature/Voep/BeschikbaarheidTest.php tests/Unit/ProductStatusTest.php
+git switch --detach 2f3127af
+php vendor/bin/phpunit --testdox tests/Feature/Voep/BeschikbaarheidTest.php tests/Unit/ProductStatusTest.php
+git switch voep/werkversie
 ```
-
-De git-opdrachten werken in de repository met de lokale branches. In het losse bronarchief staat geen .git-map. De instructies bij de Git-bundel leggen uit hoe je de geschiedenis opent.
 
 <details>
 <summary>Oorspronkelijke informatie over Laravel</summary>
