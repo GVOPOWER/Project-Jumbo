@@ -64,6 +64,7 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:0.01|max:9999.99',
             'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
+            'available' => 'sometimes|boolean',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'image_url' => 'nullable|url|max:500',
         ]);
@@ -85,6 +86,7 @@ class ProductController extends Controller
 
         // Maak product aan
         Product::create([
+            'available' => $request->boolean('available', true),
             'name' => $productName,
             'price' => $request->price,
             'category_id' => $request->category_id,
@@ -123,6 +125,7 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:0.01|max:9999.99',
             'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
+            'available' => 'sometimes|boolean',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'image_url' => 'nullable|url|max:500',
         ]);
@@ -165,6 +168,7 @@ class ProductController extends Controller
 
         // Werk product bij
         $product->update([
+            'available' => $request->boolean('available', $product->available),
             'name' => $productName,
             'price' => $request->price,
             'category_id' => $request->category_id,
