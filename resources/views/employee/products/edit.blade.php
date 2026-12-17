@@ -77,13 +77,7 @@
                 <p class="text-gray-500 text-sm mt-1">Laat leeg om huidige te behouden of om een bestand te uploaden</p>
             </div>
 
-            <div class="mb-6">
-                <label class="flex items-center">
-                    <input type="checkbox" name="available" value="1" {{ old('available', $product->available) ? 'checked' : '' }}
-                           class="w-5 h-5 text-jumbo-yellow border-gray-300 rounded focus:ring-jumbo-yellow">
-                    <span class="ml-2 text-gray-700 font-medium">Beschikbaar</span>
-                </label>
-            </div>
+            @include('employee.products._availability', ['initialAvailability' => $product->available])
 
             <div class="flex space-x-4">
                 <button type="submit" 

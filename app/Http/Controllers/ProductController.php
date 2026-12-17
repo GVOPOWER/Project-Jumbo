@@ -50,6 +50,20 @@ class ProductController extends Controller
         return view('employee.products.create', compact('categories'));
     }
 
+    /** Gebruik dezelfde veldregels bij aanmaken en wijzigen. */
+    private function validateProduct(Request $request): void
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0.01|max:9999.99',
+            'category_id' => 'required|exists:categories,id',
+            'description' => 'nullable|string',
+            'available' => 'sometimes|boolean',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'image_url' => 'nullable|url|max:500',
+        ]);
+    }
+
     /**
      * Sla een nieuw product op in de database
      *
@@ -58,15 +72,7 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        // Valideer invoer
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'price' => 'required|numeric|min:0.01|max:9999.99',
-            'category_id' => 'required|exists:categories,id',
-            'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            'image_url' => 'nullable|url|max:500',
-        ]);
+        $this->validateProduct($request);
 
         // Strip HTML-tags ter bescherming tegen XSS
         $productName = strip_tags($request->name);
@@ -85,6 +91,7 @@ class ProductController extends Controller
 
         // Maak product aan
         Product::create([
+            'available' => $request->boolean('available', true),
             'name' => $productName,
             'price' => $request->price,
             'category_id' => $request->category_id,
@@ -117,15 +124,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        // Valideer invoer
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'price' => 'required|numeric|min:0.01|max:9999.99',
-            'category_id' => 'required|exists:categories,id',
-            'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            'image_url' => 'nullable|url|max:500',
-        ]);
+        $this->validateProduct($request);
 
         // Strip HTML-tags ter bescherming tegen XSS
         $productName = strip_tags($request->name);
@@ -165,6 +164,7 @@ class ProductController extends Controller
 
         // Werk product bij
         $product->update([
+            'available' => $request->boolean('available', $product->available),
             'name' => $productName,
             'price' => $request->price,
             'category_id' => $request->category_id,

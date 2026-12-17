@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property string $name
  * @property float $price
+ * @property bool $available
  * @property int $category_id
  * @property string|null $description
  * @property string|null $image
@@ -32,7 +33,7 @@ class Product extends Model
      *
      * @var array
      */
-    protected $fillable = ['name', 'price', 'category_id', 'description', 'image'];
+    protected $fillable = ['name', 'price', 'category_id', 'description', 'image', 'available'];
 
     /**
      * De type-casts voor attributen
@@ -41,6 +42,7 @@ class Product extends Model
      */
     protected $casts = [
         'price' => 'decimal:2',
+        'available' => 'boolean',
     ];
 
     /**
