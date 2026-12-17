@@ -50,15 +50,9 @@ class ProductController extends Controller
         return view('employee.products.create', compact('categories'));
     }
 
-    /**
-     * Sla een nieuw product op in de database
-     *
-     * @param Request $request Het HTTP-verzoek met productgegevens
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    public function store(Request $request)
+    /** Gebruik dezelfde veldregels bij aanmaken en wijzigen. */
+    private function validateProduct(Request $request): void
     {
-        // Valideer invoer
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0.01|max:9999.99',
@@ -68,6 +62,17 @@ class ProductController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'image_url' => 'nullable|url|max:500',
         ]);
+    }
+
+    /**
+     * Sla een nieuw product op in de database
+     *
+     * @param Request $request Het HTTP-verzoek met productgegevens
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function store(Request $request)
+    {
+        $this->validateProduct($request);
 
         // Strip HTML-tags ter bescherming tegen XSS
         $productName = strip_tags($request->name);
@@ -119,16 +124,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        // Valideer invoer
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'price' => 'required|numeric|min:0.01|max:9999.99',
-            'category_id' => 'required|exists:categories,id',
-            'description' => 'nullable|string',
-            'available' => 'sometimes|boolean',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            'image_url' => 'nullable|url|max:500',
-        ]);
+        $this->validateProduct($request);
 
         // Strip HTML-tags ter bescherming tegen XSS
         $productName = strip_tags($request->name);
