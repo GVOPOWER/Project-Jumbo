@@ -28,7 +28,10 @@ class CustomerController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::withCount('products')->get();
+        // Tel alleen het aanbod dat de klant in de lijst kan zien.
+        $categories = Category::withCount([
+            'products' => fn ($query) => $query->where('available', true),
+        ])->get();
         $selectedCategory = $request->get('category');
 
         // Haal beschikbare producten op met categorie

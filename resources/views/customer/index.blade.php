@@ -22,14 +22,14 @@
                         <a href="{{ route('products.index') }}" 
                            class="flex items-center justify-between py-2 px-3 rounded-lg transition {{ !request('category') ? 'bg-jumbo-yellow/20 text-jumbo-dark font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
                             <span>Alle bakkerijproducten</span>
-                            <span class="text-sm text-gray-400">({{ $products->total() }})</span>
+                            <span class="text-sm text-gray-400">({{ $categories->sum('products_count') }})</span>
                         </a>
                         
                         @foreach($categories as $category)
                             <a href="{{ route('products.index', ['category' => $category->id]) }}" 
                                class="flex items-center justify-between py-2 px-3 rounded-lg transition {{ request('category') == $category->id ? 'bg-jumbo-yellow/20 text-jumbo-dark font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
                                 <span>{{ $category->name }}</span>
-                                <span class="text-sm text-gray-400">({{ $category->products_count ?? $category->products()->count() }})</span>
+                                <span class="text-sm text-gray-400">({{ $category->products_count }})</span>
                             </a>
                         @endforeach
                     </nav>
@@ -41,7 +41,7 @@
                 <!-- Page Title -->
                 <div class="mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Producten</h1>
-                    <p class="text-gray-500 mt-1">{{ $products->total() }} producten gevonden</p>
+                    <p class="text-gray-500 mt-1">{{ $products->total() }} {{ $products->total() === 1 ? 'product' : 'producten' }} gevonden</p>
                 </div>
 
                 <!-- Category Cards - Horizontal Scroll -->
